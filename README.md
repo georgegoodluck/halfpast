@@ -120,4 +120,4 @@ See [docs/deploy.md](docs/deploy.md).
 
 ## License
 
-[MIT](LICENSE)
+[Apache 2.0](LICENSE)
