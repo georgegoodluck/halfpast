@@ -5,7 +5,7 @@
 **Appointment booking for small businesses.** Customers book, move and cancel from a link. The team
 shares one diary that cannot be double booked, however many people tap the same time at once.
 
-**[Try the live demo](https://halfpast-topaz.vercel.app)**. One click, no sign-up, and you get a salon of your own.
+**[Try the live demo](https://halfpast-app.vercel.app)**. One click, no sign-up, and you get a salon of your own.
 
 Built with Next.js 16, React 19, TypeScript, Postgres, Drizzle and Tailwind CSS 4.
 
