@@ -1,13 +1,35 @@
-import { DateTime } from "luxon";
-
+// Uses only Intl, so the same code runs on the server and in the browser.
 type When = Date | number;
-const at = (when: When, zone: string) => DateTime.fromMillis(+when, { zone, locale: "en-GB" });
 
-export const formatTime = (when: When, zone: string) => at(when, zone).toFormat("HH:mm");
-export const formatDay = (when: When, zone: string) => at(when, zone).toFormat("cccc d LLLL");
-export const formatShortDay = (when: When, zone: string) => at(when, zone).toFormat("ccc d LLL");
+function parts(when: When, timeZone: string, options: Intl.DateTimeFormatOptions) {
+  const list = new Intl.DateTimeFormat("en-GB", { ...options, timeZone }).formatToParts(+when);
+  // Assembled by hand: punctuation differs between browsers and Node, which breaks hydration.
+  return (type: Intl.DateTimeFormatPartTypes) =>
+    list.find((part) => part.type === type)?.value ?? "";
+}
+
+export function formatTime(when: When, zone: string) {
+  const part = parts(when, zone, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  return `${part("hour")}:${part("minute")}`;
+}
+
+export function formatDay(when: When, zone: string) {
+  const part = parts(when, zone, { weekday: "long", day: "numeric", month: "long" });
+  return `${part("weekday")} ${part("day")} ${part("month")}`;
+}
+
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+
+export function formatShortDay(when: When, zone: string) {
+  const part = parts(when, zone, { weekday: "short", day: "numeric", month: "numeric" });
+  return `${part("weekday")} ${part("day")} ${MONTHS[Number(part("month")) - 1]}`;
+}
+
 export const formatDayTime = (when: When, zone: string) =>
-  at(when, zone).toFormat("cccc d LLLL 'at' HH:mm");
+  `${formatDay(when, zone)} at ${formatTime(when, zone)}`;
+
+/** "Africa/Lagos" becomes "Lagos". */
+export const zoneName = (zone: string) => (zone.split("/").at(-1) ?? zone).replaceAll("_", " ");
 
 export function formatMinute(minute: number) {
   const pad = (value: number) => String(value).padStart(2, "0");
