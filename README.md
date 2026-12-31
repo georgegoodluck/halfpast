@@ -1,11 +1,34 @@
 # Halfpast
 
-[![CI](https://github.com/georgegoodluck/appointment-booking/actions/workflows/ci.yml/badge.svg)](https://github.com/georgegoodluck/appointment-booking/actions/workflows/ci.yml)
+[![CI](https://github.com/georgegoodluck/halfpast/actions/workflows/ci.yml/badge.svg)](https://github.com/georgegoodluck/halfpast/actions/workflows/ci.yml)
 
-Appointment booking for small businesses. Customers book, move and cancel from a link, and the team
-shares one diary that cannot be double booked.
+**Appointment booking for small businesses.** Customers book, move and cancel from a link. The team
+shares one diary that cannot be double booked, however many people tap the same time at once.
 
-![The diary](docs/diary.png)
+Built with Next.js 16, React 19, TypeScript, Postgres, Drizzle and Tailwind CSS 4.
+
+![The diary: a column per person, with the current time marked](docs/diary.png)
+
+## What it does
+
+**For customers**
+
+- Pick a service, a person or "anyone free", and a time, with no account
+- Move or cancel from a private link, and add the visit to a calendar
+- If someone else takes the time first, see what is still free without typing anything again
+
+**For the business**
+
+- A live diary with a column per person, and search across all bookings
+- Weekly hours, breaks, time off, and clean-up time between appointments
+- Phone and walk-in bookings, no-shows, and prices in any currency
+- Confirmations and reminders, with a page that shows every message sent and waiting
+
+**For anyone trying it**
+
+- One click opens a private demo salon with a full diary, deleted after a day
+
+![On a phone: the booking page, choosing a time, and the diary](docs/phone.png)
 
 ## Run it
 
@@ -19,10 +42,7 @@ pnpm db:migrate
 pnpm dev
 ```
 
-Open <http://localhost:3000> and choose **Try the live demo**. Every visitor gets a private salon with
-a full diary, deleted after a day.
-
-![Choosing a time](docs/book.png)
+Open <http://localhost:3000> and choose **Try the live demo**. No email is sent unless you set it up.
 
 ## How it works
 
@@ -97,3 +117,7 @@ hours on the days the clocks change.
 ## Hosting
 
 See [docs/deploy.md](docs/deploy.md).
+
+## License
+
+[MIT](LICENSE)
