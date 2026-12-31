@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm db:migrate && pnpm build",
+  "schedules": {
+    "messages-and-cleanup": {
+      "schedule": "*/15 * * * *",
+      "path": "/api/tasks",
+      "requestMethod": "GET"
+    }
+  }
+}
