@@ -22,7 +22,7 @@ const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 
 export function formatShortDay(when: When, zone: string) {
   const part = parts(when, zone, { weekday: "short", day: "numeric", month: "numeric" });
-  return `${part("weekday")} ${part("day")} ${MONTHS[Number(part("month")) - 1]}`;
+  return `${part("weekday")} ${Number(part("day"))} ${MONTHS[Number(part("month")) - 1]}`;
 }
 
 export const formatDayTime = (when: When, zone: string) =>
