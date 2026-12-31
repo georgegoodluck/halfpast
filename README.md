@@ -32,7 +32,7 @@ Built with Next.js 16, React 19, TypeScript, Postgres, Drizzle and Tailwind CSS 
 
 ## Run it
 
-You need Node 22, pnpm and Docker.
+You need Node 24, pnpm and Docker.
 
 ```sh
 cp .env.example .env
